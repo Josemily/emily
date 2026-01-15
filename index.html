@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Josemily - Rede Social</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Josemily</h1>
+    <p>Conectando pessoas, fortalecendo comunidades</p>
+</header>
+
+<main>
+    <section class="post-box">
+        <textarea id="postText" placeholder="No que estás a pensar?"></textarea>
+        <button onclick="publicar()">Publicar</button>
+    </section>
+
+    <section id="feed"></section>
+</main>
+
+<footer>
+    <p>© 2026 Josemily - Rede Social Gratuita</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+}
+
+header {
+    background: #1877f2;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+main {
+    max-width: 600px;
+    margin: auto;
+    padding: 15px;
+}
+
+.post-box {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    resize: none;
+}
+
+button {
+    background: #1877f2;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin-top: 5px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.post {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    color: gray;
+}
+
+function publicar() {
+    const texto = document.getElementById("postText").value;
+    if (texto.trim() === "") return;
+
+    const feed = document.getElementById("feed");
+
+    const post = document.createElement("div");
+    post.className = "post";
+    post.innerText = texto;
+
+    feed.prepend(post);
+    document.getElementById("postText").value = "";
+}
