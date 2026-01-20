@@ -1,100 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <title>Josemily - Rede Social</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <title>Emily | Login</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>Josemily</h1>
-    <p>Conectando pessoas, fortalecendo comunidades</p>
-</header>
+<div class="login-box">
+  <h2>Emily</h2>
 
-<main>
-    <section class="post-box">
-        <textarea id="postText" placeholder="No que estás a pensar?"></textarea>
-        <button onclick="publicar()">Publicar</button>
-    </section>
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Senha">
 
-    <section id="feed"></section>
-</main>
+  <button onclick="login()">Entrar</button>
+  <button onclick="register()">Criar conta</button>
 
-<footer>
-    <p>© 2026 Josemily - Rede Social Gratuita</p>
-</footer>
+  <p id="msg"></p>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 
 <script src="script.js"></script>
 </body>
 </html>
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f0f2f5;
-    margin: 0;
-}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Emily | Feed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-header {
-    background: #1877f2;
-    color: white;
-    padding: 15px;
-    text-align: center;
-}
+<header class="topbar">
+  <h1>Emily</h1>
+  <button onclick="logout()">Sair</button>
+</header>
 
-main {
-    max-width: 600px;
-    margin: auto;
-    padding: 15px;
-}
+<div class="container">
+  <main class="feed">
+    <div class="create-post">
+      <textarea id="postText" placeholder="No que estás a pensar?"></textarea>
+      <button onclick="publicar()">Publicar</button>
+    </div>
 
-.post-box {
-    background: white;
-    padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-}
+    <div id="posts"></div>
+  </main>
+</div>
 
-textarea {
-    width: 100%;
-    height: 80px;
-    resize: none;
-}
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 
-button {
-    background: #1877f2;
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    margin-top: 5px;
-    cursor: pointer;
-    border-radius: 5px;
-}
+<script src="script.js"></script>
+</body>
+</html>
 
-.post {
-    background: white;
-    padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-}
-
-footer {
-    text-align: center;
-    padding: 10px;
-    font-size: 12px;
-    color: gray;
-}
-
-function publicar() {
-    const texto = document.getElementById("postText").value;
-    if (texto.trim() === "") return;
-
-    const feed = document.getElementById("feed");
-
-    const post = document.createElement("div");
-    post.className = "post";
-    post.innerText = texto;
-
-    feed.prepend(post);
-    document.getElementById("postText").value = "";
-}
