@@ -2,60 +2,42 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <title>Emily | Login</title>
+  <title>Josemily</title>
+
+  <!-- ESTILO -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 </head>
 <body>
 
-<div class="login-box">
-  <h2>Emily</h2>
+<header>
+  <h1>Josemily</h1>
+  <p>Conectando pessoas, fortalecendo comunidades</p>
+</header>
 
+<main class="login-box">
   <input type="email" id="email" placeholder="Email">
   <input type="password" id="password" placeholder="Senha">
 
-  <button onclick="login()">Entrar</button>
-  <button onclick="register()">Criar conta</button>
+ <button onclick="login()">Entrar</button>
+
+
+
+
+  <button onclick="register()">Cadastrar</button>
+  <button class="google" onclick="loginGoogle()">Entrar com Google</button>
 
   <p id="msg"></p>
-</div>
+</main>
 
-<!-- Firebase -->
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<footer>
+  © 2026 Josemily – Rede Social Gratuita
+</footer>
 
-<script src="script.js"></script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="UTF-8">
-  <title>Emily | Feed</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header class="topbar">
-  <h1>Emily</h1>
-  <button onclick="logout()">Sair</button>
-</header>
-
-<div class="container">
-  <main class="feed">
-    <div class="create-post">
-      <textarea id="postText" placeholder="No que estás a pensar?"></textarea>
-      <button onclick="publicar()">Publicar</button>
-    </div>
-
-    <div id="posts"></div>
-  </main>
-</div>
-
-<!-- Firebase -->
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-
+<!-- JAVASCRIPT -->
 <script src="script.js"></script>
 </body>
 </html>
